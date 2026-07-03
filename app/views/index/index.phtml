@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="<?= INST_URI ?>css/index.css">
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+
+            <div class="pos-container">
+                <div class="p-3 bg-white text-center position-relative"> <h4 class="fw-bold m-0">REGISTRO DE VENTAS</h4>
+                    
+                    <input type="text" id="barcodeInput" class="form-control form-control-lg mt-3 dark-input" 
+                           placeholder="Escanea o escribe el nombre / código..." autofocus autocomplete="off">
+                    
+                    <div id="suggestionsList" class="list-group position-absolute w-100 text-start shadow d-none" 
+                         style="z-index: 1000; top: 100%; left: 0; max-height: 450px; overflow-y: auto;">
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="table table-bordered m-0" id="tablaPOS">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 65%;">Artículo</th>
+                                <th style="width: 10%;" class="text-center">Cant.</th>
+                                <th style="width: 15%;" class="text-end">Precio</th>
+                                <th style="width: 10%;" class="text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="total-bar text-white px-4">
+                    <div class="total-text">
+                        <h3 class="m-0">TOTAL: <span id="grandTotal">$ 0.00</span></h3>
+                    </div>
+
+                    <div class="action-buttons d-flex gap-2">
+                        <button class="btn btn-outline-info" onclick="imprimirFactura()">
+                            <i class="bi bi-printer"></i> Imprimir
+                        </button>
+                        <button class="btn btn-success" onclick="guardarVenta()">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="js/index.js"></script>
+

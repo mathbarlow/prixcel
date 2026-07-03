@@ -1,0 +1,22 @@
+.admin-card {
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.admin-card:hover {
+    background: #252525;
+    border-color: #007BFF; /* El azul de tu sistema */
+    transform: translateY(-10px); /* Efecto de elevación */
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+}
+
+.admin-card i {
+    transition: transform 0.3s ease;
+}
+
+.admin-card:hover i {
+    transform: scale(1.1);
+}

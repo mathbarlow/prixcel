@@ -1,0 +1,174 @@
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white"><i class="bi bi-phone"></i> Gestión de Modelos</h2>
+        <button class="btn btn-success" onclick="abrirModalDM()"><i class="bi bi-plus-lg"></i> Nuevo Modelo</button>
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <table id="tablaDM" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach($this->device_models as $item): ?>
+                <tr>
+                    <td><?= !empty($item->brand_name) ? $item->brand_name : 'N/A' ?></td>
+                    <td><?= $item->name ?></td>
+                    <td>
+                        <button class="btn btn-sm btn-info text-white" onclick="abrirModalDM(<?= $item->id ?>, '<?= addslashes($item->name) ?>', <?= $item->brand_id ?>)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="dmModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="<?= INST_URI ?>items_references/save" method="POST">
+                <input type="hidden" name="id" id="dmId">
+                <div class="modal-header">
+                    <h5 class="modal-title">Configurar Modelo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Marca</label>
+                        <select name="brand_id" id="dmBrand" class="form-select select2-device" required>
+                            <?php foreach($this->brands as $b): ?>
+                                <option value="<?= $b->id ?>"><?= $b->name ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Nombre del Modelo</label>
+                        <input type="text" name="name" id="dmName" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Declaramos la variable de la tabla de forma global
+let table;
+
+$(document).ready(function() {
+    // 1. Inicialización de Select2
+    $('.select2-device').select2({
+        dropdownParent: $('#dmModal'), 
+        width: '100%',
+        placeholder: "Seleccione una marca",
+        allowClear: true
+    });
+
+    // 2. Al seleccionar la Marca, pasamos el foco al Nombre (dmName)
+    $('#dmBrand').on('select2:select', function (e) {
+        setTimeout(function() {
+            document.getElementById('dmName').focus();
+        }, 100);
+    });
+
+    // Envío del formulario por AJAX
+    $('#dmModal form').on('submit', function(e) {
+        e.preventDefault(); 
+
+        const idInput   = $('#dmId').val();
+        const brandId   = $('#dmBrand').val(); 
+        const brandName = $('#dmBrand').find('option:selected').text();
+        const modelName = $('#dmName').val().toUpperCase().trim();
+        
+        const url = $(this).attr('action');
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {
+                id: idInput,
+                brand_id: brandId,
+                name: modelName
+            },
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    // En lugar de usar la variable 'table', preguntamos al elemento DOM:
+                    let tablaApi = $('#tablaDM').DataTable(); 
+                    
+                    if (idInput === '') {
+                        // NUEVO REGISTRO
+                        const nuevoId = response.id; 
+                        
+                        const botonAccion = `
+                            <button class="btn btn-sm btn-info text-white" onclick="abrirModalDM(${nuevoId}, '${modelName.replace(/'/g, "\\'")}', ${brandId})">
+                                <i class="bi bi-pencil"></i>
+                            </button>`;
+
+                        // Usamos tablaApi en lugar de la variable global 'table'
+                        tablaApi.row.add([
+                            brandName,
+                            modelName,
+                            botonAccion
+                        ]).draw(false);
+                        
+                    } else {
+                        // EDICIÓN
+                        let filaTarget = $(`button[onclick*="abrirModalDM(${idInput},"]`).closest('tr');
+                        
+                        if(filaTarget.length > 0) {
+                            const botonAccion = `
+                                <button class="btn btn-sm btn-info text-white" onclick="abrirModalDM(${idInput}, '${modelName.replace(/'/g, "\\'")}', ${brandId})">
+                                    <i class="bi bi-pencil"></i>
+                                </button>`;
+                            
+                            // Usamos tablaApi aquí también
+                            tablaApi.row(filaTarget).data([brandName, modelName, botonAccion]).draw(false);
+                            
+                            $('#dmId').val('');
+                        } else {
+                            location.reload();
+                        }
+                    }
+
+                    $('#dmName').val('').focus();
+                    $('#dmBrand').select2('close');
+
+                } else {
+                    alert('Error del servidor: ' + response.error);
+                }
+            },
+            error: function() {
+                alert('Error crítico al conectar con el servidor.');
+            }
+        });
+    });
+});
+
+// Función para abrir el modal
+function abrirModalDM(id = '', name = '', brandId = '') {
+    document.getElementById('dmId').value = id;
+    document.getElementById('dmName').value = name;
+    
+    $('#dmBrand').val(brandId || '').trigger('change.select2');
+    
+    let modalEl = document.getElementById('dmModal');
+    let modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.show();
+}
+
+// Foco inicial al abrir el modal manualmente
+document.getElementById('dmModal').addEventListener('shown.bs.modal', function () {
+    $('#dmBrand').select2('open');
+});
+</script>

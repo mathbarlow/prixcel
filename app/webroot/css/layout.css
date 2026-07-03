@@ -1,0 +1,103 @@
+body {
+    background: linear-gradient(135deg, #007BFF 0%, #29299e 100%);
+}
+
+/* --- Header Mejorado --- */
+header {
+    background: #0a0a1a !important;
+    border-bottom: 3px solid #007BFF;
+    padding: 5px 30px !important; /* Más espacio interno */
+}
+
+/* Espacio entre el logo y el nombre de usuario */
+.navbar-brand {
+    margin-right: auto;
+}
+
+/* Espaciado del header */
+.user-info {
+    gap: 15px;
+}
+
+/* Mejora al icono de perfil */
+.bi-person-circle {
+    line-height: 1; /* Elimina espacios extra arriba/abajo */
+}
+
+/* Diseño profesional para el botón Salir */
+.btn-danger {
+    background: linear-gradient(90deg, #dc3545 0%, #b02a37 100%);
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+    transform: scale(1.05);
+}
+
+/* Asegurar que el nombre tenga una fuente legible */
+.fw-semibold {
+    font-size: 0.95rem;
+}
+
+/* --- Botones con Diseño --- */
+.btn {
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    padding: 5px 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+footer {
+    height: 7vh; /* 10% del total de la pantalla */
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Estilo para los botones del footer */
+footer a.btn-custom {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+footer a.btn-custom:hover {
+    background: #FF007F; /* Color Rosa de tu logo al pasar el mouse */
+    border-color: #FF007F;
+    transform: translateY(-3px);
+}
+
+.pink{
+    background:  #bc3fba !important;
+}
+
+.color-name{
+    background-color: #2432a8 !important;
+}
+
+/* Ajuste de Select2 para Bootstrap 5 */
+.select2-container .select2-selection--single {
+    height: 38px !important; /* Altura estándar de Bootstrap */
+    border: 1px solid #ced4da !important; /* Color de borde de Bootstrap */
+    border-radius: 0.375rem !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px !important;
+}
+
+/* Esto fuerza a todas las celdas numéricas a alinearse a la izquierda */
+.dt-type-numeric {
+    text-align: left !important;
+}

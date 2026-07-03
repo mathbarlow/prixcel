@@ -1,0 +1,121 @@
+/* Estilo para el input de escaneo */
+.dark-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #007BFF;
+    color: white;
+    text-align: center;
+}
+
+.dark-input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    color: gray;
+    border-color: #FF007F;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+}
+
+/* Estilo de la tabla */
+.table-dark {
+    background-color: transparent !important;
+}
+
+.table-dark tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Mejora al botón borrar */
+.btn-outline-danger {
+    border-color: #FF007F;
+    color: #FF007F;
+}
+
+.btn-outline-danger:hover {
+    background-color: #FF007F;
+    color: white;
+}
+
+/* El contenedor padre ocupa el 100% de lo que le da el <main> */
+.pos-container {
+    height: 80vh; /* Ajustamos para dejar espacio al footer */
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+/* La tabla toma el espacio flexible */
+.table-wrapper {
+    flex: 7; /* Toma el 70% del espacio */
+    overflow-y: auto; /* Scroll si hay muchos productos */
+    border: 1px solid #333;
+}
+
+/* Mejora el input */
+.dark-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #007BFF;
+    color: #7e3e3e;
+}
+
+.total-bar {
+    padding: 15px 25px;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: space-between; /* Empuja el total a la izq y botones a la der */
+    align-items: center;
+    border-top: 3px solid #007BFF;
+}
+
+/* Estilo para los botones de acción */
+.action-buttons .btn {
+    min-width: 120px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Opcional: Asegurar que el texto del total se vea bien */
+.total-text h3 {
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+/* Ajuste de celdas en el POS */
+#productBody td {
+    vertical-align: middle !important;
+    padding: 0.5rem !important;
+    font-size: 0.9rem;
+}
+.input-cant {
+    max-width: 60px;
+    margin: 0 auto;
+}
+
+/* Estilo del contenedor de sugerencias (el 'menú' flotante) */
+#suggestionsList {
+    background-color: red;
+    border: 2px solid #004a99; /* Borde azul oscuro profesional */
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Sombra pesada para que flote sobre la tabla */
+    max-height: 400px;
+    overflow-y: auto;
+    position: absolute;
+    width: 95%; /* Ajusta según tu ancho */
+    z-index: 9999; /* CRÍTICO: Asegura que flote sobre todo */
+    margin-top: 5px;
+}
+
+/* Estilo de cada ítem de la lista */
+#suggestionsList .list-group-item {
+    background-color: #F2F2F7 !important; /* Gris muy tenue para diferenciarlo del blanco puro de la tabla */
+    border-bottom: 1px solid #dee2e6;
+    padding: 10px 15px;
+    transition: background-color 0.2s;
+}
+
+#suggestionsList .list-group-item:hover,
+#suggestionsList .list-group-item:focus {
+    background-color: #e9ecef !important;
+    border-left: 5px solid #0d6efd !important; /* Borde grueso azul intenso */
+    box-shadow: inset 0 0 0 1px #0d6efd;       /* Sombra interna para profundidad */
+    padding-left: 1.5rem !important;          /* Desplazamiento suave hacia la derecha */
+    font-weight: 600;                         /* Negrita más marcada */
+    color: #F54927;                              /* Texto más negro */
+}

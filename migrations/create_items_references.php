@@ -1,0 +1,15 @@
+<?php
+class CreateItemsReference extends Migrations {
+    function _init_() {
+        $this->_fields  = array(
+            array('field'=>'id', 'type'=>'INT AUTO_INCREMENT PRIMARY KEY', 'null'=>'false'),
+            array('field'=>'user_id', 'type'=>'INT', 'null'=>'false', 'default'=>1, 'limit'=>'1'),
+            array('field'=>'brand_id', 'type'=>'INT', 'null'=>'false'), // Vinculado a la Marca
+            array('field'=>'name', 'type'=>'VARCHAR', 'null'=>'false', 'limit'=>'100'),
+            array('field'=>'status', 'type'=>'INT', 'null'=>'false', 'default'=>1, 'limit'=>'1')
+        );
+    }
+    function up() { $this->Create_Table(); }
+    function down() { $this->Drop_Table(); }
+}
+?>

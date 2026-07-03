@@ -1,0 +1,104 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10"> <h3 class="text-white mb-4"><i class="bi bi-tags"></i> Gestión de SubCategorías</h3>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <form action="<?= INST_URI ?>subcategories/save" method="POST" class="row g-3 align-items-center">
+                        <input type="hidden" name="id" id="catId">
+                        
+                        <div class="col-md-4">
+                            <select name="category_id" id="catCategory" class="form-select form-select-lg border-secondary" required>
+                                <option value="">Seleccione Categoría...</option>
+                                <?php if(!empty($this->categories)): ?>
+                                    <?php foreach($this->categories as $c): ?>
+                                        <option value="<?= $c->id ?>"><?= $c->name ?></option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <input type="text" name="name" id="catName" class="form-control form-control-lg dark-input" placeholder="Nombre de la nueva Subcategoría..." required>
+                        </div>
+                        
+                        <div class="col-md-4 d-flex gap-2">
+                            <button type="button" id="btnCancelEdit" class="btn btn-danger btn-lg fw-bold d-none" onclick="cancelarEdicion()">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">
+                                <i class="bi bi-plus-circle"></i> Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-0">
+                    <table class="table table-bordered m-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Categoría Padre</th>
+                                <th width="50%">Nombre de Subcategoría</th>
+                                <th class="text-center px-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if(!empty($this->subcategories)): ?>
+                                <?php foreach($this->subcategories as $cat): ?>
+                                <tr>
+                                    <td><?= $cat->id ?></td>
+                                    <td><span class="badge bg-secondary"><?= !empty($cat->category_name) ? $cat->category_name : 'Sin Asignar' ?></span></td>
+                                    <td><?= $cat->name ?></td>
+                                    <td class="text-end px-4">
+                                        <button class="btn btn-sm btn-outline-info" onclick="editarCategoria(<?= $cat->id ?>, '<?= addslashes($cat->name) ?>', <?= !empty($cat->category_id) ? $cat->category_id : 0 ?>)">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <a href="<?= INST_URI ?>subcategories/delete/<?= $cat->id ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar esta Subcategoría?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr><td colspan="4" class="text-center py-3">No hay subcategorías registradas.</td></tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Función para pasar los datos al formulario y mostrar botón de cancelar
+function editarCategoria(id, nombre, categoryId) {
+    document.getElementById('catId').value = id;
+    document.getElementById('catName').value = nombre;
+    
+    // Seleccionamos la categoría correspondiente en el <select>
+    if (categoryId > 0) {
+        document.getElementById('catCategory').value = categoryId;
+    } else {
+        document.getElementById('catCategory').value = "";
+    }
+    
+    // Mostrar el botón de cancelar
+    document.getElementById('btnCancelEdit').classList.remove('d-none');
+    
+    document.getElementById('catName').focus();
+}
+
+// Función para limpiar el formulario y salir del modo edición
+function cancelarEdicion() {
+    document.getElementById('catId').value = '';
+    document.getElementById('catName').value = '';
+    document.getElementById('catCategory').value = '';
+    
+    // Ocultar el botón de cancelar nuevamente
+    document.getElementById('btnCancelEdit').classList.add('d-none');
+}
+</script>

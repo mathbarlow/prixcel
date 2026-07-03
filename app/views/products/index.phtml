@@ -1,0 +1,188 @@
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white"><i class="bi bi-box-seam"></i> Gestión de Productos</h2>
+        <button class="btn btn-success fw-bold" onclick="abrirModal()"><i class="bi bi-plus-lg"></i> Nuevo Producto</button>
+    </div>
+
+    <div class="card shadow-lg border-0 p-4">
+        <table id="tablaProductos" class="table table-bordered table-striped w-100">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Categoria</th>
+                    <th>SubCategoria</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Genero</th>
+                    <th>Nombre</th>
+                    <th>Cantidad</th>
+                    <th>Costo</th>
+                    <th>Precio Venta</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if(!empty($this->products)): ?>
+                    <?php foreach($this->products as $item): ?>
+                        <tr>
+                            <td><?= $item->barcode ?></td>
+                            <td><?= !empty($item->category_name) ? $item->category_name : 'N/A' ?></td>
+                            <td><?= !empty($item->subcategory_name) ? $item->subcategory_name : 'N/A' ?></td>
+
+                            <td><?= !empty($item->brand_name) ? $item->brand_name   : 'N/A' ?></td>
+                            <td><?= !empty($item->model_name) ? $item->model_name   : 'N/A' ?></td>
+                            <td><?= !empty($item->gender)     ? $item->gender       : 'N/A' ?></td>
+                            <td><?= $item->name ?></td>
+                            <td><?= $item->current_stock ?></td>
+                            <td>$ <?= number_format($item->purchase_price, 0, ',', '.') ?></td>
+                            <td>$ <?= number_format($item->sale_price, 0, ',', '.') ?></td>
+
+                            <td>
+                                <button class="btn btn-sm btn-info text-white" onclick="abrirModal(
+                                    <?= $item->id ?>, 
+                                    '<?= $item->barcode ?>', 
+                                    '<?= addslashes($item->name) ?>', 
+                                    <?= $item->purchase_price ?>, 
+                                    <?= $item->sale_price ?>, 
+                                    <?= $item->category_id ?>, 
+                                    <?= !empty($item->brand_id) ? $item->brand_id : 0 ?>, 
+                                    <?= $item->subcategory_id ?>, 
+                                    <?= !empty($item->model_id) ? $item->model_id : 0 ?>,
+                                    '<?= $item->gender ?>'
+                                )">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="productoModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg"> 
+        <div class="modal-content border-primary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold" id="modalTitle">PRODUCTO NUEVO</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="formProducto">
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="prodId">
+                    
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">Código de Barras</label>
+                            <input type="text" name="barcode" id="prodBarcode" class="form-control border-secondary">
+                        </div>
+                        <div class="col-md-4 mb-3" id="divStockInicial">
+                            <label class="form-label">Stock Inicial</label>
+                            <input type="number" name="initial_stock" id="prodStock" class="form-control border-secondary" placeholder="0" min="0">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Categoría</label>
+                            <select name="category_id" id="prodCategory" class="form-select border-secondary" required>
+                                <option value="">Seleccione...</option>
+                                <?php if(!empty($this->categories)): ?>
+                                    <?php foreach($this->categories as $cat): ?>
+                                        <option value="<?= $cat->id ?>"><?= $cat->name ?></option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Subcategoría / Tipo</label>
+                            <select name="subcategory_id" id="prodSubcategory" class="form-select border-secondary select2-search" required>
+                                <option value="0" selected>Sin Subcategoria</option>
+                                <?php if(!empty($this->subcategories)): ?>
+                                    <?php foreach($this->subcategories as $sub): ?>
+                                        <option value="<?= $sub->id ?>"><?= $sub->name ?></option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Marca</label>
+                            <select name="brand_id" id="prodBrand" class="form-select border-secondary select2-search" required>
+                                <option value="0" selected>SIN MARCA</option>
+                                <?php if(!empty($this->brands)): ?>
+                                    <?php foreach($this->brands as $brand): ?>
+                                        <option value="<?= $brand->id ?>"><?= $brand->name ?></option>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Modelo del Dispositivo</label>
+                            <select name="model_id" id="prodModel" class="form-select border-secondary select2-search" required>
+                                <option value="0" selected>SIN MODELO</option>
+                                </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Público / Género</label>
+                            <select name="gender" id="prodGender" class="form-select border-secondary" required>
+                                <option value="N/A" selected>No Aplica (N/A)</option>
+                                <option value="Unisex">Unisex</option>
+                                <option value="Mujer">Mujer</option>
+                                <option value="Hombre">Hombre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre del Producto / Diseño</label>
+                        <input type="text" name="name" id="prodName" class="form-control border-secondary" placeholder="Ej: Silicona Ocre o Antiespía Cerámico">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Precio Compra</label>
+                            <input type="text" name="purchase_price" id="prodPurchase" class="form-control border-secondary" placeholder="0" required>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Precio Venta</label>
+                            <input type="text" name="sale_price" id="prodSale" class="form-control border-secondary" placeholder="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <div id="msgGuardado" class="text-success fw-bold me-auto d-none">
+                        <i class="bi bi-check-circle"></i> ¡Guardado con éxito!
+                    </div>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="stockModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5>Agregar Stock: <span id="stockProdName"></span></h5></div>
+            <form id="formStock">
+                <div class="modal-body">
+                    <input type="hidden" name="product_id" id="stockProdId">
+                    <div class="mb-3">
+                        <label>Cantidad a sumar:</label>
+                        <input type="number" name="quantity" class="form-control" required min="1">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Confirmar Entrada</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="js/products.js"></script>

@@ -1,0 +1,59 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h3 class="text-white mb-4"><i class="bi bi-tags"></i> Gestión de Marcas</h3>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <form action="<?= INST_URI ?>brands/save" method="POST" class="d-flex gap-3">
+                        <input type="hidden" name="id" id="catId"> <input type="text" name="name" id="catName" class="form-control form-control-lg dark-input" placeholder="Nombre de la nueva marca..." required autofocus>
+                        <button type="submit" class="btn btn-success px-4 fw-bold"><i class="bi bi-plus-circle"></i> Guardar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-0">
+                    <table class="table table-bordered m-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th width="75%">Nombre</th>
+                                <th class="text-center px-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if(!empty($this->brands)): ?>
+                                <?php foreach($this->brands as $cat): ?>
+                                <tr>
+                                    <td><?= $cat->id ?></td>
+                                    <td><?= $cat->name ?></td>
+                                    <td class="text-end px-4">
+                                        <button class="btn btn-sm btn-outline-info" onclick="editarCategoria(<?= $cat->id ?>, '<?= $cat->name ?>')">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <a href="<?= INST_URI ?>brands/delete/<?= $cat->id ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Seguro que deseas eliminar esta marca?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr><td colspan="3" class="text-center py-3">No hay marcas registradas.</td></tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Función simple para que al hacer clic en "Editar", el nombre pase al formulario
+function editarCategoria(id, nombre) {
+    document.getElementById('catId').value = id;
+    document.getElementById('catName').value = nombre;
+    document.getElementById('catName').focus();
+}
+</script>

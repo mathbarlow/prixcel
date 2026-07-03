@@ -1,0 +1,17 @@
+  <div>
+    <div>
+      <?=$this->data->form_for(array('action'=>INST_URI.'user/create/'));?>
+				<?=$this->data->input_for(array('id'));?>
+				<label>nick :</label>
+				<?=$this->data->input_for(array('nick'));?>
+				<label>nombre :</label>
+				<?=$this->data->input_for(array('nombre'));?>
+				<label>password :</label>
+				<?=$this->data->input_for(array('password'));?>
+				<label>status :</label>
+				<?=$this->data->input_for(array('status'));?>
+
+      <input name="submit" type="submit" id="submit" value="Submit" />
+      <?=end_form_for();?>
+    </div>
+  </div>
