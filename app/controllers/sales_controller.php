@@ -8,6 +8,15 @@ class SalesController extends Page {
     }
 
     public function indexAction() {
+      $this->ventas = $this->Sale->Find_by_sql("
+                SELECT 
+                    s.*,
+                    FROM_UNIXTIME(s.created_at,'%d-%m-%y')  AS fecha,
+                    u.name AS user_name
+                FROM products s
+                LEFT JOIN users u ON u.id = s.user_id
+                WHERE s.status = 1
+            ");
     }
 
     public function guardarAction() {
@@ -21,8 +30,11 @@ class SalesController extends Page {
 
       // 1. Crear el encabezado de venta
       $venta = $this->Sale->Niu();
+      $venta->user_id = $_SESSION['us3rx']['id'];
       $venta->date = date('Y-m-d H:i:s');
+
       $venta->total = 0; // Se calculará sumando los detalles
+      $venta->status = 1;
       $venta->Save();
       
       $totalVenta = 0;

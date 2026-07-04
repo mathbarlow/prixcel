@@ -1,0 +1,30 @@
+<div class="card border-0 shadow-lg">
+    <div class="card-body p-0">
+        <table class="table table-bordered m-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Administrativo</th>
+                    <th width="50%">Medio de Pago</th>
+                    <th width="50%">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if(!empty($this->ventas)): ?>
+                    <?php foreach($this->ventas as $cat): ?>
+                    <tr>
+                        <td><?= $cat->id ?></td>                        
+                        <td><?= !empty($cat->fecha) ? $cat->fecha : 'Sin Fecha' ?></span></td>
+                        <td><?= !empty($cat->user_name) ? $cat->user_name : 'Sin Administrativo' ?></span></td>
+                        <td><?= $cat->payment_method?></td>
+                        <td><?= $cat->total ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr><td colspan="4" class="text-center py-3">No hay ventas registradas.</td></tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
