@@ -13,7 +13,7 @@ class SalesController extends Page {
                     s.*,
                     FROM_UNIXTIME(s.created_at,'%d-%m-%y')  AS fecha,
                     u.name AS user_name
-                FROM products s
+                FROM sales s
                 LEFT JOIN users u ON u.id = s.user_id
                 WHERE s.status = 1
             ");
